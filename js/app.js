@@ -493,8 +493,8 @@ document.addEventListener('click', e => {
 window.addEventListener('hashchange', mostrar);
 
 /* ---------- Arranque ---------- */
-vista.innerHTML = `<div class="wrap" style="padding-top:24px" aria-hidden="true"><div class="grid-sit">${'<div class="esqueleto" style="height:96px"></div>'.repeat(6)}</div></div>`;
-fetch('data/recursos.json', { cache: 'no-cache' })
+if (!portada.hidden) vista.innerHTML = `<section class="situaciones" aria-hidden="true"><div class="wrap grid-sit">${'<div class="esqueleto" style="height:96px"></div>'.repeat(6)}</div></section>`;
+fetch('data/recursos.json')
   .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
   .then(d => {
     datos = d; indice = crearIndice(d);

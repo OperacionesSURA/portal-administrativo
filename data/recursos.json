@@ -430,7 +430,7 @@
       "categoria": ["claves"],
       "descripcion": "Restablece tu clave con el correo registrado o actualiza el correo si ya no lo usas.",
       "palabras_clave": ["recuperar clave", "olvidé la clave", "actualizar correo", "restablecer"],
-      "sinonimos": ["contraseña", "olvide la contrasena", "password", "no recuerdo la clave", "cambiar clave", "clave bloqueada"],
+      "sinonimos": ["contraseña", "olvide la contrasena", "password", "no recuerdo la clave", "cambiar clave", "clave bloqueada", "no puedo entrar", "no puedo ingresar", "no me deja entrar"],
       "antes_de_empezar": ["Tu tipo y número de documento.", "Acceso al correo registrado o, si vas a actualizarlo, al celular registrado (te llegará un código)."],
       "relacionados": ["solicitud-clave-empresa", "p4-no-puedo-ingresar", "whatsapp-claves"],
       "archivo": "assets/instructivos/recuperar-clave.pdf",

@@ -290,3 +290,5 @@ footer.pie nav a{min-height:44px;display:inline-flex;align-items:center;color:va
 .imprimir-pie{display:none}
 
 h1[tabindex="-1"]:focus{outline:none}
+#vista{min-height:100vh}
+.visor>.visor-estado:only-child{min-height:90vh;display:grid;place-content:center}
