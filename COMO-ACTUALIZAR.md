@@ -15,7 +15,7 @@ No necesitas programar. Solo edita ese archivo con cuidado y publica.
 
 ## 1. Cambiar un instructivo (subir una nueva versión del PDF)
 
-1. Revisa el PDF **antes de subirlo**: que no muestre nombres, cédulas, NIT, correos ni teléfonos de personas reales. Tapa esos datos en el diseño original.
+1. Revisa el PDF antes de subirlo. Si muestra datos de personas reales, confirma que tienes autorización para publicarlos.
 2. Ponle al archivo un nombre corto, en minúsculas y con guiones, sin tildes ni espacios. Ejemplo: `crear-centro-de-trabajo.pdf`.
 3. Súbelo a la carpeta `assets/instructivos/`. Si es una nueva versión, usa **el mismo nombre** del anterior para reemplazarlo.
 4. En `recursos.json`, busca el instructivo y actualiza:
@@ -116,7 +116,7 @@ En `"glosario"`:
 { "termino": "ODI", "definicion": "Texto sencillo.", "fuente": "Instructivo de ODI/OPI" }
 ```
 
-Si una definición no viene de un documento oficial, deja la marca `[PENDIENTE VALIDAR]` hasta que la revise el equipo.
+Publica solo definiciones revisadas por el equipo. El portal no muestra textos entre corchetes como `[PENDIENTE VALIDAR]`: si escribes uno, se oculta automáticamente.
 
 ## 7. Situaciones (“¿Qué necesitas hoy?”)
 
@@ -141,7 +141,7 @@ Todos se escriben con los `id` de los recursos.
 
 ## 9. Lo que NO se debe hacer
 
-- No subas PDF con datos reales de personas o empresas.
+- No subas PDF con datos reales de personas o empresas sin autorización.
 - No pongas claves, contraseñas ni tokens en ningún archivo: el repositorio es público.
 - No agregues herramientas de analítica con cookies ni códigos de terceros.
 - No cambies los `id` existentes, porque rompen los enlaces que la gente ya compartió.

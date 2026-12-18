@@ -2,29 +2,29 @@
 
 Lista de lo que necesita una decisión, una validación o una corrección de diseño. Ordenada por prioridad.
 
-## 🔴 Privacidad: instructivos con datos de personas
+## 🟢 Instructivos con datos de personas (publicados por decisión del equipo)
 
-Estos PDF **no se publicaron dentro del portal**. Se siguen abriendo desde su enlace de OneDrive (marcado “Enlace externo”) hasta que se corrijan. Cuando tengas la versión corregida, súbela y cambia `"url"` por `"archivo"` (ver COMO-ACTUALIZAR.md, sección 1).
+Desde diciembre de 2026 los 25 instructivos están dentro del portal. Siete muestran datos de personas en pantallazos; el equipo confirmó que tiene autorización para publicarlos:
 
-| Instructivo | Qué hay que tapar |
-|---|---|
-| Estado de cuenta (`estado-de-cuenta`) | **Página 12: nombres completos y cédulas de trabajadores reales.** Este PDF también está publicado hoy en el portal actual (decidiste retirarlo después). |
-| Cambiar trabajadores de centro de trabajo | Nombre de una persona en el pantallazo del usuario conectado |
-| Certificado de afiliación | Nombre de una funcionaria en un pantallazo |
-| Certificado de aportes | Nombre de una funcionaria en un pantallazo |
-| Radicar incapacidades masivas | Nombre completo de una persona en el nombre de un archivo de ejemplo |
-| Formulario de afiliación de empresas | Nombre de la destinataria en un correo de ejemplo; correo y teléfonos de un funcionario en el RUT de ejemplo |
-| Formulario de afiliación de independientes | Nombre de una funcionaria en pantallazos de correo |
+- Estado de cuenta (página 12: nombres y cédulas de trabajadores)
+- Cambiar trabajadores de centro de trabajo
+- Certificado de afiliación
+- Certificado de aportes
+- Radicar incapacidades masivas
+- Formulario de afiliación de empresas
+- Formulario de afiliación de independientes
 
-## 🟠 Contenido por validar (marcado en el portal como `[PENDIENTE VALIDAR]`)
+Si más adelante se quiere una versión sin esos datos, basta con reemplazar el PDF (COMO-ACTUALIZAR.md, sección 1).
 
-1. **Pregunta 9 (certificado de afiliación):** la respuesta del documento de preguntas frecuentes está incompleta. Falta explicar cómo se corrige un certificado.
+## 🟠 Contenido por completar (no se muestra a los clientes)
+
+1. **Pregunta 9 (certificado de afiliación):** el portal muestra solo cómo generar el certificado. Si quieren explicar cómo se corrige, hay que escribir esa parte.
 2. **Pregunta 6:** no aparece en el documento de preguntas frecuentes (pasa de la 5 a la 7). ¿Existe?
-3. **Glosario:** estas definiciones no salen de los instructivos ni de las preguntas frecuentes. Valídalas o corrígelas:
+3. **Glosario:** estas definiciones no salen de los instructivos ni de las preguntas frecuentes. Se publicaron sin marca; conviene que el equipo las revise:
    - PILA
-   - IBC (incluye la fórmula aporte = IBC × tasa / 100)
+   - IBC (se quitó la fórmula del aporte)
    - Independiente voluntario
-4. **Situación “Tengo una incapacidad o un accidente”:** no tiene una pregunta frecuente de respuesta corta. Hoy muestra los instructivos. Si quieren una respuesta corta, hay que escribirla y validarla.
+4. **Situación “Tengo una incapacidad o un accidente”:** no tiene respuesta corta; muestra directamente los pasos. Si quieren una respuesta corta, hay que escribirla.
 5. **Ortografía de las preguntas frecuentes:** al pasarlas al portal corregí tildes y puntuación sin cambiar el sentido. Revisa que el texto final sea el aprobado.
 
 ## 🟠 Teléfono de atención en los instructivos
@@ -58,7 +58,5 @@ El portal y el asistente siempre muestran 511 414. Los PDF se deben corregir en 
 
 ## 🟢 Otros
 
-- **Publicación:** todo está en la rama `rediseno` del repositorio, **sin publicar**. Ver los pasos en el resumen de entrega.
-- **Enlaces de OneDrive:** los 7 instructivos externos dependen de que la carpeta compartida siga abierta. Si cambian los permisos, dejan de abrir.
 - **Asistente (fase 2):** preparado y apagado. Antes de encenderlo hace falta aprobación, cuentas institucionales y las 25 pruebas de `worker/pruebas.md`.
 - **Medición de uso:** no se instaló ninguna analítica. Ver propuesta en PROPUESTAS.md.

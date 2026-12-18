@@ -4,7 +4,7 @@ Ordenadas de mayor a menor impacto, con el esfuerzo aproximado. Ninguna está im
 
 | # | Propuesta | Impacto | Esfuerzo |
 |---|---|---|---|
-| 1 | Corregir los 7 PDF con datos de personas y publicarlos dentro del portal | Alto | Bajo (diseño) |
+| 1 | Versión sin datos de personas de 7 PDF (opcional) | Medio | Bajo (diseño) |
 | 2 | Corregir el teléfono en los pies de página de 11 instructivos | Alto | Bajo (diseño) |
 | 3 | Revisar las búsquedas sin resultado cada mes | Alto | Bajo |
 | 4 | Medir el uso sin cookies | Alto | Bajo |
@@ -19,7 +19,7 @@ Ordenadas de mayor a menor impacto, con el esfuerzo aproximado. Ninguna está im
 
 ## Detalle
 
-**1. Corregir los PDF con datos personales.** Es la principal brecha de privacidad (ver PENDIENTES.md). Además, al publicarlos en el portal dejan de depender de OneDrive y se pueden ver dentro del sitio.
+**1. Versión sin datos de personas.** Los 7 PDF ya están publicados con autorización. Si en el futuro se prefiere no mostrar esos datos, basta con reemplazar el archivo.
 
 **2. Teléfono en los instructivos.** Hoy hay dos líneas distintas en los PDF. Unificarlas evita llamadas a un número que no es el vigente.
 
