@@ -1,0 +1,17 @@
+{
+  "name": "asistente-procesos-arl",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "base": "node construir-base.mjs",
+    "local": "wrangler dev",
+    "publicar": "node construir-base.mjs && wrangler deploy"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.22.0"
+  },
+  "devDependencies": {
+    "pdfjs-dist": "6.5.438",
+    "wrangler": "^4.176.0"
+  }
+}

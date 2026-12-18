@@ -1,0 +1,21 @@
+// Prueba la lógica del Worker sin llamar a la API real (respuesta simulada). Uso: node pruebas/logica.test.mjs
+import worker from '../src/index.js';
+let enviado, stop = 'end_turn';
+globalThis.fetch = async (url, init) => { enviado = JSON.parse(init.body); return new Response(JSON.stringify({ id: 'm', type: 'message', role: 'assistant', model: 'claude-haiku-5-5', content: [{ type: 'text', text: 'Respuesta simulada' }], stop_reason: stop, usage: { input_tokens: 50, output_tokens: 100, cache_read_input_tokens: 14000, cache_creation_input_tokens: 0 } }), { status: 200, headers: { 'content-type': 'application/json', 'request-id': 'x' } }); };
+const kv = new Map(); const USO = { get: async k => kv.get(k), put: async (k, v) => kv.set(k, v) };
+const env = { HABILITADO: 'true', ORIGENES_PERMITIDOS: 'https://operacionessura.github.io', ANTHROPIC_API_KEY: 'prueba', TOPE_DIARIO_USD: '2', USO };
+const ctx = { waitUntil: p => p };
+const pedir = (cuerpo, origen = 'https://operacionessura.github.io', e = env) => worker.fetch(new Request('https://w/', { method: 'POST', headers: { origin: origen, 'content-type': 'application/json' }, body: JSON.stringify(cuerpo) }), e, ctx);
+const ok = (c, m) => console.log(c ? '✔' : '✘', m);
+ok((await pedir({ mensajes: [{ rol: 'usuario', texto: 'hola' }] }, 'https://malicioso.com')).status === 403, 'Bloquea otros dominios (CORS)');
+ok((await pedir({ mensajes: [{ rol: 'usuario', texto: 'hola' }] }, undefined, { ...env, HABILITADO: 'false' })).status === 503, 'Apagado responde 503');
+ok((await pedir({ mensajes: [{ rol: 'usuario', texto: 'x'.repeat(601) }] })).status === 400, 'Rechaza mensajes largos');
+ok((await pedir({ mensajes: Array.from({ length: 13 }, (_, i) => ({ rol: i % 2 ? 'asistente' : 'usuario', texto: 'a' })) })).status === 400, 'Rechaza conversaciones largas');
+const r = await pedir({ mensajes: [{ rol: 'usuario', texto: 'Mi cédula es 1.234.567.890 y el NIT 900123456-1, correo ana@empresa.com' }] });
+ok(r.status === 200 && (await r.json()).respuesta === 'Respuesta simulada', 'Responde con el texto del modelo');
+ok(!/1\.234|900123456|ana@/.test(enviado.messages[0].content), 'Quita cédulas, NIT y correos antes de enviar: ' + enviado.messages[0].content);
+ok(enviado.model === 'claude-haiku-5-5' && enviado.system[0].cache_control?.type === 'ephemeral', 'Modelo Haiku 5.5 y base en caché');
+ok(enviado.system[0].text.includes('TEXTO DE LOS INSTRUCTIVOS'), 'Incluye la base de conocimiento');
+stop = 'refusal'; ok(/Mesa de Apoyo/.test((await (await pedir({ mensajes: [{ rol: 'usuario', texto: 'x' }] })).json()).respuesta), 'Rechazo del modelo remite a canales humanos'); stop = 'end_turn';
+for (const k of kv.keys()) kv.set(k, '5');
+ok(/límite de uso/.test((await (await pedir({ mensajes: [{ rol: 'usuario', texto: 'x' }] })).json()).respuesta), 'Respeta el tope de gasto diario');
