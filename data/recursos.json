@@ -267,7 +267,7 @@
       "categoria": ["afiliacion"],
       "descripcion": "Solicita el traslado de tu empresa a otra ARL con los documentos requeridos.",
       "palabras_clave": ["desafiliación", "traslado de ARL", "cambiar de ARL", "trámites de afiliación"],
-      "sinonimos": ["irme de sura", "pasarme a otra arl", "retirar empresa", "cancelar arl"],
+      "sinonimos": ["irme de sura", "pasarme a otra arl", "cambiarme de arl", "cambio de arl", "trasladarme de arl", "retirar empresa", "cancelar arl"],
       "antes_de_empezar": ["Carta con la solicitud de traslado firmada por el representante legal (persona jurídica) o por el empleador (persona natural).", "Documento de identidad del representante legal o del empleador.", "Copia del RUT.", "Los tres últimos pagos realizados a la ARL, en un solo archivo.", "Persona jurídica: certificado de existencia con vigencia no mayor a 3 meses."],
       "relacionados": ["tramites-afiliacion-sin-clave"],
       "archivo": "assets/instructivos/desafiliacion-traslado.pdf",
@@ -756,6 +756,9 @@
     "certificacion": ["certificado"],
     "constancia": ["certificado"],
     "wsp": ["whatsapp"],
-    "incapacidades": ["incapacidad"]
+    "incapacidades": ["incapacidad"],
+    "empleado": ["trabajador"],
+    "colaborador": ["trabajador"],
+    "funcionario": ["trabajador"]
   }
 }

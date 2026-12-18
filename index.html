@@ -1,173 +1,87 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <title>Herramienta de Procesos Administrativos | ARL SURA</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <style>
-    body{font-family:"Segoe UI",Arial,sans-serif;margin:0;background:#f4f7fb;color:#1f2937}
-    header{background:#fff;border-bottom:1px solid #e5e7eb;padding:16px 24px;display:flex;align-items:center;justify-content:space-between}
-    .brand{display:flex;align-items:center;gap:12px;color:#0033a0}
-    .brand img{height:38px}
-    nav a{margin-left:10px;padding:6px 14px;border-radius:20px;text-decoration:none;color:#0033a0;border:1px solid #dbeafe;background:#eff6ff;font-size:14px}
-    main{max-width:1100px;margin:24px auto;padding:0 16px 40px}
-    section{background:#fff;border-radius:12px;padding:24px;margin-bottom:24px;box-shadow:0 4px 10px rgba(0,0,0,.05)}
-    h1,h2{color:#0033a0;margin-top:0}
-    .search input{width:100%;padding:10px 12px;border-radius:8px;border:1px solid #d1d5db;margin-bottom:16px}
-    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
-    .card{border:1px solid #e5e7eb;border-radius:10px;padding:16px;background:#f9fafb}
-    .card h4{margin:0 0 10px;font-size:15px}
-    .buttons a{display:inline-block;margin-right:6px;margin-top:6px;padding:6px 12px;border-radius:20px;font-size:13px;text-decoration:none;background:#2563eb;color:#fff}
-    .meeting{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid #e5e7eb;padding:16px;border-radius:10px;background:#f9fafb;margin-top:12px}
-    .meeting a{background:#2563eb;color:#fff;padding:8px 16px;border-radius:20px;text-decoration:none;font-weight:500;white-space:nowrap}
-    .whatsapp{background:#ffffff;border:1px solid #e5e7eb}
-    footer{text-align:center;font-size:13px;color:#6b7280;margin-top:32px}
-    .meeting-topics{margin:8px 0 8px 0;padding-left:20px}
-    .meeting-topics li{margin-bottom:4px}
-  </style>
-  <script>
-    function buscarInstructivos(){
-      let filtro=document.getElementById('buscador').value.toLowerCase();
-      document.querySelectorAll('.instructivo').forEach(item=>{
-        item.style.display=item.dataset.nombre.includes(filtro)?'block':'none';
-      });
-    }
-  </script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Procesos Administrativos | ARL SURA Regional Norte</title>
+<meta name="description" content="Resuelve los trámites administrativos de tu empresa en ARL SURA: afiliaciones, ingresos y retiros, incapacidades, certificados, mora, inexactitudes y claves. Guías paso a paso y acompañamiento de la Regional Norte.">
+<meta name="theme-color" content="#2c6cf6">
+<link rel="canonical" href="https://operacionessura.github.io/portal-administrativo/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CO">
+<meta property="og:title" content="Procesos Administrativos · ARL SURA Regional Norte">
+<meta property="og:description" content="Guías, instructivos y acompañamiento para los trámites de tu empresa en ARL SURA.">
+<meta property="og:url" content="https://operacionessura.github.io/portal-administrativo/">
+<meta property="og:image" content="https://operacionessura.github.io/portal-administrativo/assets/img/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="assets/img/icono-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="assets/fuentes/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/estilos.css">
+<link rel="modulepreload" href="js/buscador.js">
+<script type="module" src="js/app.js"></script>
 </head>
 <body>
-<header>
-  <div class="brand">
-    <img src="https://www.sura.com/themes/custom/sura/images/logo-sura.svg" alt="SURA">
-    <div><strong>Portal de Procesos Administrativos</strong><br><small>Regional Norte · ARL SURA</small></div>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#/" aria-label="Inicio: Procesos Administrativos ARL SURA">
+      <img src="assets/img/logo-sura.webp" alt="SURA" width="86" height="30">
+      <span><b>Procesos Administrativos</b>ARL · Regional Norte</span>
+    </a>
+    <nav class="menu" aria-label="Principal">
+      <a class="opcional" href="#/temas">Instructivos</a>
+      <a class="opcional" href="#/charlas">Charlas</a>
+      <a class="opcional" href="#/glosario">Glosario</a>
+      <a href="#/ayuda">Ayuda</a>
+    </nav>
   </div>
-  <nav>
-    <a href="#instructivos">Instructivos</a>
-    <a href="#charlas">Charlas virtuales</a>
-    <a href="#contacto">Acompañamientos</a>
-  </nav>
 </header>
-<main>
-<section>
-  <h1>Herramienta de Procesos Administrativos</h1>
-  <p>En este portal encontrarás los principales recursos de apoyo operativo. Aquí podrás consultar instructivos, acceder a charlas virtuales de acompañamiento y formación, y disponer de un canal para solicitar acompañamiento.</p>
-</section>
-<section id="instructivos">
-  <h2>1. Instructivos</h2>
-  <div class="search"><input id="buscador" type="text" placeholder="Buscar instructivo por nombre..." onkeyup="buscarInstructivos()"></div>
-  <div class="grid">
-<div class='card instructivo' data-nombre='cómo actualizo el documento de un trabajador'>
-<h4>Cómo actualizo el documento de un trabajador</h4>
-<div class='buttons'><a href='https://1drv.ms/b/c/5a6827323876633c/IQAICdt3q1hlQZckzBkfZqUeAS3cHpuYMfeS_wiGffwMqaY?e=NvnRFj' target='_blank'>Previsualizar</a><a href='https://1drv.ms/b/c/5a6827323876633c/IQAICdt3q1hlQZckzBkfZqUeAS3cHpuYMfeS_wiGffwMqaY?e=NvnRFj' target='_blank'>Descargar</a></div></div>
-<div class='card instructivo' data-nombre='cómo actualizo la información de mi empresa'>
-<h4>Cómo actualizo la información de mi empresa</h4>
-<div class='buttons'><a href='https://1drv.ms/b/c/5a6827323876633c/IQCaYA93rvq3Rp-SptIBQK1HAVvub6VLLCem-NEMDWBd4VA?e=MIS4gC' target='_blank'>Previsualizar</a><a href='https://1drv.ms/b/c/5a6827323876633c/IQCaYA93rvq3Rp-SptIBQK1HAVvub6VLLCem-NEMDWBd4VA?e=MIS4gC' target='_blank'>Descargar</a></div></div>
-<div class='card instructivo' data-nombre='cómo actualizo la información de un trabajador dependiente'>
-<h4>Cómo actualizo la información de un trabajador dependiente</h4>
-<div class='buttons'><a href='https://1drv.ms/b/c/5a6827323876633c/IQB_C4_28_DaSZ-nruc5-zR9AQk_it64AF9xj04oNwzl7_E?e=rMmWsf' target='_blank'>Previsualizar</a><a href='https://1drv.ms/b/c/5a6827323876633c/IQB_C4_28_DaSZ-nruc5-zR9AQk_it64AF9xj04oNwzl7_E?e=rMmWsf' target='_blank'>Descargar</a></div></div>
-<div class='card instructivo' data-nombre='cómo anular la cobertura del empleado que no ingresó a laborar'>
-<h4>Cómo anular la cobertura del empleado que no ingresó a laborar</h4>
-<div class='buttons'><a href='https://1drv.ms/b/c/5a6827323876633c/IQDg8f3DawH7Q6VtEWkUK6WnAVwZjUeV5nyiVXMgBhxkpmA?e=Bt5wm4' target='_blank'>Previsualizar</a><a href='https://1drv.ms/b/c/5a6827323876633c/IQDg8f3DawH7Q6VtEWkUK6WnAVwZjUeV5nyiVXMgBhxkpmA?e=Bt5wm4' target='_blank'>Descargar</a></div></div>
-<div class='card instructivo' data-nombre='cómo cambiar trabajadores de un centro de trabajo a otro'>
-<h4>Cómo cambiar trabajadores de un centro de trabajo a otro</h4>
-<div class='buttons'><a href='https://1drv.ms/b/c/5a6827323876633c/IQBV9xe779CRRJWMlH0E1QuIAaqf0T7Hl3Nxqz_U_Y2RtBQ?e=CTBwCi' target='_blank'>Previsualizar</a><a href='https://1drv.ms/b/c/5a6827323876633c/IQBV9xe779CRRJWMlH0E1QuIAaqf0T7Hl3Nxqz_U_Y2RtBQ?e=CTBwCi' target='_blank'>Descargar</a></div></div>
-<div class='card instructivo' data-nombre='cómo consultar y solucionar el estado de cuenta de mi empresa'>
-<h4>Cómo consultar y solucionar el estado de cuenta de mi empresa</h4>
-<div class='buttons'><a href='https://1drv.ms/b/c/5a6827323876633c/IQBJthWumIH1SbfUJBqUwyQZAaGABCP4BkJ8v3Xk_WOesKI?e=6NBzhs' target='_blank'>Previsualizar</a><a href='https://1drv.ms/b/c/5a6827323876633c/IQBJthWumIH1SbfUJBqUwyQZAaGABCP4BkJ8v3Xk_WOesKI?e=6NBzhs' target='_blank'>Descargar</a></div></div>
-<div class='card instructivo' data-nombre='cómo crear un centro de trabajo'>
-<h4>Cómo crear un centro de trabajo</h4>
-<div class='buttons'><a href='https://1drv.ms/b/c/5a6827323876633c/IQDzwypaob-YQqWUSXSymJL3AYQ0fS8S1s5GcBnDEKyHHzA?e=Aa3DqJ' target='_blank'>Previsualizar</a><a href='https://1drv.ms/b/c/5a6827323876633c/IQDzwypaob-YQqWUSXSymJL3AYQ0fS8S1s5GcBnDEKyHHzA?e=Aa3DqJ' target='_blank'>Descargar</a></div></div>
-<div class='card instructivo' data-nombre='cómo crear un nuevo usuario y consultar los existentes'>
-<h4>Cómo crear un nuevo usuario y consultar los existentes</h4>
-<div class='buttons'><a href='https://1drv.ms/b/c/5a6827323876633c/IQCLxt5-JK5FRrp0z8R2iaBhARlC21MUmZmzOskVPfgNM7g?e=95kr7m' target='_blank'>Previsualizar</a><a href='https://1drv.ms/b/c/5a6827323876633c/IQCLxt5-JK5FRrp0z8R2iaBhARlC21MUmZmzOskVPfgNM7g?e=95kr7m' target='_blank'>Descargar</a></div></div>
-<div class='card instructivo' data-nombre='cómo generar certificado de afiliación'>
-<h4>Cómo generar certificado de afiliación</h4>
-<div class='buttons'><a href='https://1drv.ms/b/c/5a6827323876633c/IQAYY7dm50T0RIAcVjI9Ee4PAeKiTg_RlOfQCbqXTGE2jpI?e=u8OT9X' target='_blank'>Previsualizar</a><a href='https://1drv.ms/b/c/5a6827323876633c/IQAYY7dm50T0RIAcVjI9Ee4PAeKiTg_RlOfQCbqXTGE2jpI?e=u8OT9X' target='_blank'>Descargar</a></div></div>
-<div class='card instructivo' data-nombre='cómo generar certificado de aportes'>
-<h4>Cómo generar certificado de aportes</h4>
-<div class='buttons'><a href='https://1drv.ms/b/c/5a6827323876633c/IQDka_cGEIT-TovbEZ4tL93nAUWfxSDal41jRew9qoz7eT4?e=JRUndM' target='_blank'>Previsualizar</a><a href='https://1drv.ms/b/c/5a6827323876633c/IQDka_cGEIT-TovbEZ4tL93nAUWfxSDal41jRew9qoz7eT4?e=JRUndM' target='_blank'>Descargar</a></div></div>
-<div class='card instructivo' data-nombre='cómo radicar incapacidades individuales'>
-<h4>Cómo radicar incapacidades individuales</h4>
-<div class='buttons'><a href='https://1drv.ms/b/c/5a6827323876633c/IQB5AoyMDpz9Q6j9ttmEMZxXAWYnpl2E6oAKvHehRB3jXNM?e=nWEOrn' target='_blank'>Previsualizar</a><a href='https://1drv.ms/b/c/5a6827323876633c/IQB5AoyMDpz9Q6j9ttmEMZxXAWYnpl2E6oAKvHehRB3jXNM?e=nWEOrn' target='_blank'>Descargar</a></div></div>
-<div class='card instructivo' data-nombre='cómo radicar incapacidades masivas'>
-<h4>Cómo radicar incapacidades masivas</h4>
-<div class='buttons'><a href='https://1drv.ms/b/c/5a6827323876633c/IQBxptt8V1RRT4_wc8Jz2ZgQAQj-Asm5EbM79W5-HfYUEYA?e=T2A25m' target='_blank'>Previsualizar</a><a href='https://1drv.ms/b/c/5a6827323876633c/IQBxptt8V1RRT4_wc8Jz2ZgQAQj-Asm5EbM79W5-HfYUEYA?e=T2A25m' target='_blank'>Descargar</a></div></div>
-<div class='card instructivo' data-nombre='cómo recuperar mi clave en arl sura'>
-<h4>Cómo recuperar mi clave en ARL SURA</h4>
-<div class='buttons'><a href='https://1drv.ms/b/c/5a6827323876633c/IQCUVUAGCeBZS7_lBKKD3gJKAWycgx8NdgClfBsnGJ8Ksyk?e=6O9zNA' target='_blank'>Previsualizar</a><a href='https://1drv.ms/b/c/5a6827323876633c/IQCUVUAGCeBZS7_lBKKD3gJKAWycgx8NdgClfBsnGJ8Ksyk?e=6O9zNA' target='_blank'>Descargar</a></div></div>
-<div class='card instructivo' data-nombre='cómo reportar un trabajador en teletrabajo'>
-<h4>Cómo reportar un trabajador en teletrabajo</h4>
-<div class='buttons'><a href='https://1drv.ms/b/c/5a6827323876633c/IQCD-QwZWDZcTojV2Kxd7OfAAQsaKyxTRW4XTpsmDXCQPEQ?e=1NYaRR' target='_blank'>Previsualizar</a><a href='https://1drv.ms/b/c/5a6827323876633c/IQCD-QwZWDZcTojV2Kxd7OfAAQsaKyxTRW4XTpsmDXCQPEQ?e=1NYaRR' target='_blank'>Descargar</a></div></div>
-<div class='card instructivo' data-nombre='cómo reportar un accidente laboral'>
-<h4>Cómo reportar un accidente laboral</h4>
-<div class='buttons'><a href='https://1drv.ms/b/c/5a6827323876633c/IQCmdVb2nDK4SqFii-D0KN3FAWV2uaP83P4_2DeC7E8ul-8?e=zT1lJj' target='_blank'>Previsualizar</a><a href='https://1drv.ms/b/c/5a6827323876633c/IQCmdVb2nDK4SqFii-D0KN3FAWV2uaP83P4_2DeC7E8ul-8?e=zT1lJj' target='_blank'>Descargar</a></div></div>
-<div class='card instructivo' data-nombre='consulta incapacidades temporales'>
-<h4>Consulta incapacidades temporales</h4>
-<div class='buttons'><a href='https://1drv.ms/b/c/5a6827323876633c/IQC51jNcVFrzRbX7Apa1Ydk_AVm4RXV6AbLToJDbf5RXhP0?e=BwmVaR' target='_blank'>Previsualizar</a><a href='https://1drv.ms/b/c/5a6827323876633c/IQC51jNcVFrzRbX7Apa1Ydk_AVm4RXV6AbLToJDbf5RXhP0?e=BwmVaR' target='_blank'>Descargar</a></div></div>
-<div class='card instructivo' data-nombre='consultar odi u opi incapacidades'>
-<h4>Consultar ODI u OPI incapacidades</h4>
-<div class='buttons'><a href='https://1drv.ms/b/c/5a6827323876633c/IQDoBi4VzYAwSadNE6Pve_OoAbifgBUbKqoSgw-ZdRYGOUs?e=rS6Ey0' target='_blank'>Previsualizar</a><a href='https://1drv.ms/b/c/5a6827323876633c/IQDoBi4VzYAwSadNE6Pve_OoAbifgBUbKqoSgw-ZdRYGOUs?e=rS6Ey0' target='_blank'>Descargar</a></div></div>
-<div class='card instructivo' data-nombre='desafiliación de empresas por traslado de arl'>
-<h4>Desafiliación de empresas por traslado de ARL</h4>
-<div class='buttons'><a href='https://1drv.ms/b/c/5a6827323876633c/IQA_6dzSQZ5pSrPQ5Vu-j6hJAegNenhznxTqNzDdIOKswuY?e=dEKDmL' target='_blank'>Previsualizar</a><a href='https://1drv.ms/b/c/5a6827323876633c/IQA_6dzSQZ5pSrPQ5Vu-j6hJAegNenhznxTqNzDdIOKswuY?e=dEKDmL' target='_blank'>Descargar</a></div></div>
-<div class='card instructivo' data-nombre='formaciones en vivo procesos administrativos'>
-<h4>Formaciones en vivo procesos administrativos</h4>
-<div class='buttons'><a href='https://1drv.ms/b/c/5a6827323876633c/IQDg4SW8YWADRaM-ZUBrJQj0AeWMdt8B7McbFE5IN_79iOM?e=aFNnN9' target='_blank'>Previsualizar</a><a href='https://1drv.ms/b/c/5a6827323876633c/IQDg4SW8YWADRaM-ZUBrJQj0AeWMdt8B7McbFE5IN_79iOM?e=aFNnN9' target='_blank'>Descargar</a></div></div>
-<div class='card instructivo' data-nombre='formulario afiliación independientes voluntarios'>
-<h4>Formulario afiliación independientes voluntarios</h4>
-<div class='buttons'><a href='https://1drv.ms/b/c/5a6827323876633c/IQCB99sxnR4TQ4zlMf0kH9w7AXF8-MRZBv__4ylkWJDd1dk?e=CMfQKz' target='_blank'>Previsualizar</a><a href='https://1drv.ms/b/c/5a6827323876633c/IQCB99sxnR4TQ4zlMf0kH9w7AXF8-MRZBv__4ylkWJDd1dk?e=CMfQKz' target='_blank'>Descargar</a></div></div>
-<div class='card instructivo' data-nombre='formulario afiliación empresas'>
-<h4>Formulario afiliación empresas</h4>
-<div class='buttons'><a href='https://1drv.ms/b/c/5a6827323876633c/IQBE1OIKq8BrQab5jDfoYcwCAZw3HJBW4yVRwsowFZsoUvg?e=e4Q3Js' target='_blank'>Previsualizar</a><a href='https://1drv.ms/b/c/5a6827323876633c/IQBE1OIKq8BrQab5jDfoYcwCAZw3HJBW4yVRwsowFZsoUvg?e=e4Q3Js' target='_blank'>Descargar</a></div></div>
-<div class='card instructivo' data-nombre='generalidades arl sura'>
-<h4>Generalidades ARL SURA</h4>
-<div class='buttons'><a href='https://1drv.ms/b/c/5a6827323876633c/IQAbmlmsbBYcRqGWObVCpSaIATGOgDei9oIqAiicbLZNZkU?e=er2iKL' target='_blank'>Previsualizar</a><a href='https://1drv.ms/b/c/5a6827323876633c/IQAbmlmsbBYcRqGWObVCpSaIATGOgDei9oIqAiicbLZNZkU?e=er2iKL' target='_blank'>Descargar</a></div></div>
-<div class='card instructivo' data-nombre='ingreso y retiro de trabajadores'>
-<h4>Ingreso y retiro de trabajadores</h4>
-<div class='buttons'><a href='https://1drv.ms/b/c/5a6827323876633c/IQCIntvRJbIcSL2MgBUhJswGATjUJ-AB-HpjoLlVT4fUvWg?e=jeGFre' target='_blank'>Previsualizar</a><a href='https://1drv.ms/b/c/5a6827323876633c/IQCIntvRJbIcSL2MgBUhJswGATjUJ-AB-HpjoLlVT4fUvWg?e=jeGFre' target='_blank'>Descargar</a></div></div>
-<div class='card instructivo' data-nombre='opción trámites administrativos afiliaciones'>
-<h4>Opción trámites administrativos afiliaciones</h4>
-<div class='buttons'><a href='https://1drv.ms/b/c/5a6827323876633c/IQAAr0fG8qgDTJhSFN3zS_h0AQs6VI1TDeNrc8KMKwMRmTQ?e=8kG8ig' target='_blank'>Previsualizar</a><a href='https://1drv.ms/b/c/5a6827323876633c/IQAAr0fG8qgDTJhSFN3zS_h0AQs6VI1TDeNrc8KMKwMRmTQ?e=8kG8ig' target='_blank'>Descargar</a></div></div>
-<div class='card instructivo' data-nombre='opción trámites administrativos recaudo y cartera'>
-<h4>Opción trámites administrativos recaudo y cartera</h4>
-<div class='buttons'><a href='https://1drv.ms/b/c/5a6827323876633c/IQD0AV1o9NT1Qr1153h6lD7kARtvdjijcynnQl6R869kwGs?e=ldibOc' target='_blank'>Previsualizar</a><a href='https://1drv.ms/b/c/5a6827323876633c/IQD0AV1o9NT1Qr1153h6lD7kARtvdjijcynnQl6R869kwGs?e=ldibOc' target='_blank'>Descargar</a></div></div>
-<div class='card instructivo' data-nombre='solicitud de clave para empresa'>
-<h4>Solicitud de clave para empresa</h4>
-<div class='buttons'><a href='https://1drv.ms/b/c/5a6827323876633c/IQC0Rsw-qcO0SZGJreUs7Y0VAbtuoFbNgi3vOJGzwhmDUvE?e=0nc5BF' target='_blank'>Previsualizar</a><a href='https://1drv.ms/b/c/5a6827323876633c/IQC0Rsw-qcO0SZGJreUs7Y0VAbtuoFbNgi3vOJGzwhmDUvE?e=0nc5BF' target='_blank'>Descargar</a></div></div>
-</div></section>
-<section id="charlas">
-<h2>2. Charlas virtuales (Microsoft Teams)</h2>
-<div class="meeting"><div><strong>Mesa de Apoyo Procesos Administrativos</strong><br>Lunes, miércoles y viernes · 8:00 a 9:00 a.m.<br>Micrófono abierto para inquietudes en mora e inexactitudes.</div><a href="https://teams.microsoft.com/l/meetup-join/19%3ameeting_OGQwMWIwZDItNDczOC00NjZjLTlhNzQtM2Q5MjQ5NTA5MDYw%40thread.v2/0?context=%7b%22Tid%22%3a%223c0bd4fe-1111-4d13-8e0c-7c33b9eb7581%22%2c%22Oid%22%3a%22b101dd91-b493-49aa-bc49-4837337cce76%22%7d" target="_blank">Unirse</a></div>
-<div class="meeting">
-  <div>
-    <strong>Eventos Virtuales ARL SURA 2026 - Procesos administrativos</strong>
-    <p>Accede al calendario completo de capacitaciones virtuales ofrecidas por ARL SURA para este año. Encuentra sesiones sobre:</p>
-    <ul class="meeting-topics">
-      <li>Bienvenida a empresas nuevas</li>
-      <li>Afiliación de independientes voluntarios y por contrato de prestación de servicios</li>
-      <li>Uso de herramientas web administrativas</li>
-      <li>Gestión estratégica de incapacidades temporales</li>
-      <li>Manejo de mora e inexactitudes</li>
-    </ul>
-    <p>Todos los eventos son gratuitos, con fechas distribuidas a lo largo del año y horarios flexibles para adaptarse a tu disponibilidad.</p>
-  </div>
-  <a href="https://1drv.ms/b/c/5a6827323876633c/IQA9iCE6yl8PT4mDtO3RHZWcAe1c71yYbtwIi6ooqXu3mko?e=M2rwqy" target="_blank">Unirse</a>
-</div>
+
+<main id="contenido" tabindex="-1">
+  <!-- Portada: siempre en el HTML para que aparezca de inmediato -->
+  <section class="hero" id="portada" aria-labelledby="t-hero">
+    <div class="wrap">
+      <span class="eyebrow">Portal de autogestión para empresas</span>
+      <h1 id="t-hero">¿Qué necesitas <span class="resalte">hoy</span>?</h1>
+      <p class="intro">Escribe tu trámite con tus palabras y te mostramos los pasos, el instructivo y a quién acudir si no se resuelve.</p>
+      <form class="buscador" role="search" id="form-buscar" action="#/buscar">
+        <label for="q">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <span class="sr">Busca tu trámite</span>
+          <input id="q" name="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="Ej.: tengo mora" aria-describedby="ayuda-busqueda" aria-controls="resultados">
+        </label>
+        <button class="btn btn-azul" type="submit" aria-label="Buscar"><span aria-hidden="true">Buscar</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </form>
+      <p class="sr" id="ayuda-busqueda">Los resultados aparecen debajo mientras escribes.</p>
+      <div class="ejemplos" id="ejemplos">
+        <span>Prueba con:</span>
+        <button type="button">tengo mora</button>
+        <button type="button">no puedo entrar</button>
+        <button type="button">certificado de afiliación</button>
+      </div>
+    </div>
   </section>
-<section id="contacto">
-<h2>3. Solicitud de Acompañamiento Procesos Administrativos</h2>
-<p>Diligencia este formulario para solicitar apoyo en procesos administrativos.</p>
-<a class="buttons" href="https://forms.office.com/r/cBBVEayL07" target="_blank">Ir al formulario</a>
-</section>
-<section class="whatsapp">
-<h2>4. Atención para errores de clave</h2>
-<p>Click en el enlace para contactar con soporte marca opción de empresas/servicio al cliente:</p>
-<section class="WhatsApp">
-<p><strong>📱 WhatsApp: 
-<a href="https://wa.link/04vq2v" target="_blank">+57 315 275 7888</a>
-</strong></p>
-</section>
-</section>
-<footer>ARL SURA · Regional Norte · Portal de Procesos Administrativos</footer>
+
+  <div id="resultados" class="resultados" aria-live="polite" hidden></div>
+  <div id="vista"><noscript><div class="wrap error-carga"><h2>Este portal necesita JavaScript</h2><p>Activa JavaScript en tu navegador o ingresa directamente a <a href="https://www.sura.co/arl">sura.co/arl</a>.</p></div></noscript></div>
 </main>
+
+<footer class="pie">
+  <div class="wrap">
+    <img src="assets/img/logo-sura.webp" alt="SURA" width="69" height="24" loading="lazy">
+    <span>Iniciativa del equipo de Procesos Administrativos · ARL SURA Regional Norte</span>
+    <nav aria-label="Pie de página">
+      <a href="#/temas">Instructivos</a>
+      <a href="#/glosario">Glosario</a>
+      <a href="https://www.sura.co/arl" target="_blank" rel="noopener">sura.co/arl</a>
+    </nav>
+  </div>
+</footer>
 </body>
 </html>
