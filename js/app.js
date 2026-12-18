@@ -12,7 +12,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 function enriquecer(texto) { // URLs como enlaces y marcadores [PENDIENTE VALIDAR]
   return esc(texto)
     .replace(/(https?:\/\/[^\s<]+[^\s<.,;:)])/g, '<a href="$1" target="_blank" rel="noopener">$1</a>')
-    .replace(/\[PENDIENTE VALIDAR[^\]]*\]/g, m => `<span class="pendiente">${m}</span>`);
+    .replace(/\s*\[PENDIENTE VALIDAR[^\]]*\]/g, '');
 }
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
@@ -69,7 +69,7 @@ function tarjeta(r) {
   const cat = [].concat(r.categoria)[0];
   const accion = r.archivo
     ? `<a class="chip" href="${esc(r.archivo)}" download>${ico('descargar', 16)} Descargar</a>`
-    : `<span class="etiqueta-ext">Enlace externo</span>`;
+    : `<a class="chip" href="${esc(r.url)}" target="_blank" rel="noopener">${ico('externo', 16)} Abrir</a>`;
   return `<article class="ins">
     <span class="mini"><img src="${esc(r.miniatura)}" alt="" width="480" height="300" loading="lazy"></span>
     <div class="cuerpo"><span class="cat">${esc(nombreCat(cat))}</span>
@@ -301,7 +301,7 @@ function vSituacion(id) {
     html: `<div class="wrap pagina">${migas({ t: s.titulo })}
     <div class="encab"><div><span class="ico">${ico(s.icono)}</span><h1 tabindex="-1">${esc(s.titulo)}</h1><p class="desc">${esc(s.descripcion)}</p></div>${botonesUtiles(s.titulo)}</div>
     <div class="columnas"><div>
-      <div class="caja"><h2>Lo que debes saber</h2>${respHtml || '<p><span class="pendiente">[PENDIENTE VALIDAR: falta una respuesta corta para esta situación en las preguntas frecuentes.]</span></p>'}</div>
+      ${respHtml ? `<div class="caja"><h2>Lo que debes saber</h2>${respHtml}</div>` : ''}
       <div class="caja"><h2>Sigue estos pasos</h2><ol class="pasos">${s.pasos.map(i => porId[i]).filter(Boolean).map(r => `<li>${itemLista(r)}</li>`).join('')}</ol></div>
     </div><aside>
       <div class="caja"><h2>Si no se resuelve</h2><ul class="lista-res">${s.ayuda.map(i => porId[i]).filter(Boolean).map(r => `<li>${itemLista(r)}</li>`).join('')}</ul></div>
@@ -326,7 +326,6 @@ function vInstructivo(id) {
       <h1 tabindex="-1">${esc(r.titulo)}</h1><p class="desc">${esc(r.descripcion)}</p>
       <div class="datos"><span>${ico('documento', 18)} PDF · ${r.paginas} ${r.paginas === 1 ? 'página' : 'páginas'}</span><span>${ico('calendario', 18)} Actualizado en ${fechaMes(r.actualizado)}</span></div>
       <div class="acciones-fila">${acciones}</div>
-      ${ext(r) ? '<p class="nota" style="margin-top:14px">Este instructivo se abre en una página externa mientras preparamos su versión dentro del portal.</p>' : ''}
       <div style="margin-top:12px">${botonesUtiles(r.titulo)}</div>
     </div><div class="mini-grande"><img src="${esc(r.miniatura)}" alt="Portada del instructivo ${esc(r.titulo)}" width="480" height="300"></div></div>
     ${r.antes_de_empezar?.length ? `<div class="caja" style="margin-top:20px"><h2>Antes de empezar, ten a la mano</h2><ul class="checklist">${r.antes_de_empezar.map(x => `<li>${enriquecer(x)}</li>`).join('')}</ul></div>` : ''}
@@ -393,7 +392,7 @@ function vCharlas() {
       <div class="grid-ayuda">${charlas.map(c => { const prox = (c.sesiones || []).filter(s => s.fecha >= hoy).sort((a, b) => a.fecha.localeCompare(b.fecha));
         return `<div class="charla" id="${esc(c.id)}"><h3>${esc(c.titulo)}</h3><p>${esc(c.descripcion)}</p>
         ${prox.length ? `<ul class="sesiones">${prox.slice(0, 4).map((s, i) => `<li><span><b>${fechaLarga(s.fecha)}</b><br>${esc(s.inicio)} a ${esc(s.fin)}</span><span class="acciones-fila">${s.url ? `<a class="btn btn-azul btn-peq" href="${esc(s.url)}" target="_blank" rel="noopener">Unirse</a>` : ''}<button class="btn btn-borde btn-peq" type="button" data-ics="${esc(c.id)}" data-sesion="${(c.sesiones || []).indexOf(s)}" aria-label="Agregar al calendario la sesión del ${fechaLarga(s.fecha)}">${ico('calendario', 16)}</button></span></li>`).join('')}</ul>`
-          : `<p><span class="num">Fechas ${esc(cal.anio || '')} por confirmar</span></p>`}</div>`; }).join('')}</div>
+          : ''}</div>`; }).join('')}</div>
     </section></div>`
   };
 }
