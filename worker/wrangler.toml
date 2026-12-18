@@ -1,0 +1,31 @@
+# Configuración del Worker del asistente. Ver README.md (paso a paso).
+name = "asistente-procesos-arl"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+# Interruptor general. "false" = apagado aunque el portal lo llame.
+HABILITADO = "false"
+# Solo estas direcciones pueden usar el asistente (separadas por coma, sin / al final).
+ORIGENES_PERMITIDOS = "https://operacionessura.github.io"
+MODELO = "claude-haiku-5-5"
+ESFUERZO = "low"
+# Gasto máximo por día en dólares. Al llegar, el asistente remite a los canales humanos.
+TOPE_DIARIO_USD = "2"
+MAX_CARACTERES_MENSAJE = "600"
+MAX_MENSAJES_CONVERSACION = "12"
+
+# Límite de preguntas por persona (por IP): 8 por minuto.
+[[ratelimits]]
+name = "LIMITE_IP"
+namespace_id = "1001"
+simple = { limit = 8, period = 60 }
+
+# Contador del gasto diario. Crea el espacio con:  npx wrangler kv namespace create USO
+# y pega aquí el id que te devuelve.
+[[kv_namespaces]]
+binding = "USO"
+id = "PEGA_AQUI_EL_ID"
+
+[observability]
+enabled = true
